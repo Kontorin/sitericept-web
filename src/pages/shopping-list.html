@@ -1,0 +1,40 @@
+<main class="page-content page-main planning-shopping">
+  <div class="page-heading">
+    <div>
+      <h1>Список покупок</h1>
+      <p id="shopping-description" class="muted">Отмечайте купленные продукты</p>
+    </div>
+    <div class="toolbar">
+      <a class="button secondary" href="./print-shopping.html">Печать</a>
+      <button class="button secondary" id="clear-shopping" type="button">Очистить</button>
+    </div>
+  </div>
+  <div class="shopping-table-container" id="shopping-table-container">
+    <table class="shopping-table">
+      <caption class="sr-only">Продукты, количество, единицы измерения и отметки о покупке</caption>
+      <thead>
+        <tr><th scope="col">Продукт</th><th scope="col">Количество</th><th scope="col">Единица</th><th scope="col">Куплено</th></tr>
+      </thead>
+      <tbody id="shopping-groups"></tbody>
+    </table>
+  </div>
+  <p id="shopping-all-bought" class="muted" hidden>Все продукты куплены. Снимите флажок «Скрыть купленные», чтобы увидеть список.</p>
+  <div id="shopping-empty" class="empty-state" hidden>
+    {{cartIcon}}
+    <h2>Список пока пуст</h2>
+    <p>Соберите продукты из меню недели или добавьте их вручную.</p>
+    <a class="button primary" href="./weekly-menu.html">Составить меню</a>
+  </div>
+  <div class="shopping-tools">
+    <p id="shopping-progress" class="muted" role="status"></p>
+    <label class="check-label"><input id="hide-bought" type="checkbox"> Скрыть купленные</label>
+    <button class="text-button" id="remove-bought" type="button">Удалить купленные</button>
+  </div>
+  <form id="add-shopping-item" class="shopping-add">
+    <label class="sr-only" for="shopping-name">Название продукта</label>
+    <input id="shopping-name" name="name" placeholder="Добавить продукт" maxlength="80" required>
+    <label class="sr-only" for="shopping-amount">Количество</label>
+    <input id="shopping-amount" name="amount" placeholder="Количество, например 200 г" maxlength="30">
+    <button class="button secondary" type="submit" aria-label="Добавить продукт">{{plusIcon}} Добавить</button>
+  </form>
+</main>

@@ -1,0 +1,59 @@
+.recipe-breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; color:var(--ricept-muted); font-size:14px; }
+.recipe-breadcrumbs a { color:inherit; }
+.recipe-hero { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:40px; align-items:start; }
+.recipe-hero .recipe-detail-image { width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; border-radius:8px; }
+.recipe-hero-description { display:flex; flex-direction:column; gap:20px; min-width:0; }
+.recipe-hero .recipe-heading { margin:0; }
+.recipe-hero .recipe-facts-panel { margin-top:0; }
+.recipe-heading .eyebrow { margin:0 0 8px; }
+.recipe-heading h1 { margin:0 0 12px; }
+.recipe-heading .recipe-description { margin:0; }
+.recipe-hero .recipe-actions { margin:0; }
+.recipe-body { display:grid; grid-template-columns:minmax(0, 1fr) 280px; gap:40px; margin-top:40px; align-items:start; }
+.recipe-main-column { display:flex; flex-direction:column; gap:40px; min-width:0; }
+.recipe-page .ingredient-panel { position:static; padding:0; border:0; }
+.recipe-section-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.recipe-section-heading h2 { margin:0; }
+.recipe-section-heading .portion-control { margin:0; padding:0; border:0; gap:16px; }
+.recipe-ingredient-table { width:100%; border-collapse:collapse; text-align:left; font-size:14px; }
+.recipe-ingredient-table th, .recipe-ingredient-table td { padding:12px 16px; border-bottom:1px solid var(--ricept-line); }
+.recipe-ingredient-table thead th { background:var(--ricept-bg); font-weight:600; color:var(--ricept-muted); }
+.recipe-ingredient-table thead th { white-space:nowrap; }
+.recipe-ingredient-table th:first-child { width:65%; }
+.recipe-ingredient-table tbody th { font-weight:400; }
+.recipe-ingredient-table td { white-space:nowrap; }
+.recipe-page #recipe-to-shopping { margin-top:16px; width:auto; }
+.recipe-page .cooking-section { grid-column:auto; }
+.recipe-page .cooking-section h2 { margin:0 0 16px; }
+.recipe-page .cooking-steps { gap:16px; }
+.recipe-page .cooking-steps li { border:0; padding:0; background:var(--ricept-bg); border-radius:8px; overflow:hidden; }
+.recipe-page .cooking-steps label { display:flex; align-items:flex-start; gap:12px; padding:16px; min-height:112px; }
+.recipe-page .cooking-steps input { flex-shrink:0; margin:3px 0 0; }
+.cooking-step-copy { display:flex; flex:1; flex-direction:column; gap:8px; min-width:0; line-height:1.55; }
+.cooking-step-copy .step-label { margin:0; font-size:16px; color:var(--ricept-ink); }
+.cooking-steps img { flex:none; width:160px; height:100px; object-fit:cover; border-radius:8px; }
+.recipe-chef-tip { background:var(--ricept-bg); padding:24px; border-radius:8px; }
+.recipe-chef-tip h2 { margin:0 0 12px; font-size:18px; }
+.recipe-chef-tip p { margin:0; font-size:14px; line-height:1.6; color:var(--ricept-muted); }
+.recipe-source { margin:32px 0 0; padding-top:24px; border-top:1px solid var(--ricept-line); color:var(--ricept-muted); font-size:14px; }
+@media (width < 1100px) {
+  .recipe-hero, .recipe-body { gap:24px; }
+  .recipe-body { grid-template-columns:minmax(0, 1fr) 240px; }
+}
+@media (width < 1000px) {
+  .recipe-hero { grid-template-columns:1fr; }
+  .recipe-hero-description { max-width:none; }
+  .recipe-body { grid-template-columns:1fr; }
+  .recipe-chef-tip { max-width:none; }
+}
+@media (width < 700px) {
+  .recipe-breadcrumbs { font-size:12px; margin-bottom:16px; }
+  .recipe-body { margin-top:28px; }
+  .recipe-main-column { gap:28px; }
+  .recipe-ingredient-table th, .recipe-ingredient-table td { padding:12px 8px; }
+  .recipe-ingredient-table th:first-child { width:55%; }
+  .recipe-page #recipe-to-shopping { width:100%; }
+  .recipe-page .cooking-steps label { flex-wrap:wrap; }
+  .cooking-step-copy { flex-basis:calc(100% - 34px); }
+  .cooking-steps img { margin-left:32px; width:calc(100% - 32px); height:150px; }
+}

@@ -1,0 +1,58 @@
+<main class="page-content page-main planning-page">
+  <div class="page-heading">
+    <div>
+      <h1>Меню на неделю</h1>
+      <p class="muted">Планируйте завтраки, обеды и ужины на семь дней</p>
+    </div>
+    <div id="desktop-menu-actions">
+      <div id="menu-head-actions" class="toolbar">
+        <button class="button secondary menu-overview-toggle" id="menu-view-toggle" data-menu-view="week" type="button" aria-pressed="false">Вся неделя</button>
+        <button class="button secondary" id="clear-menu" type="button">Очистить</button>
+        <button class="button primary" id="save-menu" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+  <div class="planning-week-navigation">
+    <button class="icon-button" id="previous-week" aria-label="Предыдущая неделя" type="button">←</button>
+    <h2 id="week-label"></h2>
+    <button class="icon-button" id="next-week" aria-label="Следующая неделя" type="button">→</button>
+  </div>
+  <div class="mobile-menu-controls">
+    <div id="menu-day-tabs" class="menu-day-tabs" role="group" aria-label="Дни недели"></div>
+    <div id="mobile-menu-actions"></div>
+  </div>
+  <div id="week-grid" class="week-grid"></div>
+  <div class="menu-week-summary" aria-live="polite">
+    <p id="menu-meal-count">Запланировано 0 из 21 приёма пищи</p>
+    <p id="menu-total-time" class="muted">0 мин · сумма времени рецептов</p>
+  </div>
+  <button class="button primary menu-shopping-button" id="menu-to-shopping" type="button">Сформировать список покупок</button>
+  <p class="menu-note">Количество продуктов рассчитывается по порциям каждого блюда. Одинаковые продукты суммируются.</p>
+  <p class="menu-session-note muted">Меню доступно до закрытия вкладки.</p>
+</main>
+<dialog id="recipe-picker">
+  <div class="dialog-heading">
+    <div>
+      <p class="eyebrow" id="picker-context"></p>
+      <h2>Выберите рецепт</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">{{closeIcon}}</button>
+  </div>
+  <label class="sr-only" for="picker-search">Поиск рецепта</label>
+  <input id="picker-search" type="search" placeholder="Название рецепта">
+  <div id="picker-results" class="picker-results"></div>
+</dialog>
+<dialog id="menu-portions-dialog" class="compact-dialog" aria-labelledby="menu-portions-title">
+  <div class="dialog-heading">
+    <h2 id="menu-portions-title">Количество порций</h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">{{closeIcon}}</button>
+  </div>
+  <form id="menu-portions-form">
+    <p id="menu-portions-recipe"></p>
+    <label>Порций<input name="servings" type="number" min="1" max="50" step="1" required></label>
+    <div class="dialog-actions">
+      <button class="button secondary" type="button" data-close-dialog>Отмена</button>
+      <button class="button primary" type="submit">Применить</button>
+    </div>
+  </form>
+</dialog>

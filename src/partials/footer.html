@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <a class="footer-title" href="./index.html">Кулинарная книга</a>
+  <p class="footer-description">Рецепты, меню на неделю и покупки в одном месте.</p>
+  <nav class="footer-primary-links" aria-label="Информация о сайте">
+    <button type="button" data-footer-info="about">О проекте</button>
+    <button type="button" data-footer-info="help">Помощь</button>
+  </nav>
+  <nav class="footer-legal-links" aria-label="Дополнительные ссылки">
+    <div><a href="./recipes.html">Категории рецептов</a><span aria-hidden="true"> · </span><button type="button" data-footer-info="privacy">Политика конфиденциальности</button></div>
+    <button type="button" data-footer-info="terms">Пользовательское соглашение</button>
+  </nav>
+  <p class="footer-copyright">© 2026 Кулинарная книга</p>
+  <p class="footer-notice">Материалы сайта — для домашней кухни.<br>При использовании указывайте источник.</p>
+</footer>
+<dialog id="footer-info-dialog" class="compact-dialog" aria-labelledby="footer-info-title">
+  <div class="dialog-heading"><h2 id="footer-info-title"></h2><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">{{closeIcon}}</button></div>
+  <div id="footer-info-content"></div>
+</dialog>

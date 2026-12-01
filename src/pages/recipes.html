@@ -1,0 +1,83 @@
+<main class="page-content page-main catalog-page">
+  <div class="page-heading">
+    <div>
+      <h1>Рецепты</h1>
+      <p class="muted">Проверенные блюда на каждый день и для особого случая</p>
+    </div>
+    <p id="result-count" class="catalog-count" role="status"></p>
+  </div>
+  <div class="catalog-layout">
+    <aside id="filter-sidebar" aria-label="Фильтры рецептов">
+      <form id="catalog-filters" class="filter-panel">
+        <div class="filter-heading">
+          <h2><span class="filter-icon">{{filterIcon}}</span>Фильтры</h2>
+          <div class="filter-heading-actions">
+            <button class="text-button" type="reset">Сбросить</button>
+            <button class="icon-button filter-close" type="button" aria-label="Закрыть фильтры">{{closeIcon}}</button>
+          </div>
+        </div>
+        <div class="filter-body">
+          <fieldset class="filter-group ingredient-filter">
+            <legend>Подбор по ингредиентам</legend>
+            <label class="filter-ingredient-search">
+              <span class="sr-only">Найти ингредиент</span>
+              {{searchIcon}}
+              <input id="filter-ingredient-query" type="search" placeholder="Найти ингредиент" autocomplete="off">
+            </label>
+            <div id="filter-ingredient-options" class="filter-ingredient-options"></div>
+            <label class="filter-check" title="В рецепте используются только отмеченные продукты"><input type="checkbox" name="match" value="only"><span>Только выбранные</span></label>
+            <label class="filter-check" title="В наличии два первых ингредиента рецепта"><input type="checkbox" name="match" value="main"><span>Основные есть</span></label>
+            <label class="filter-check" title="Есть хотя бы один из отмеченных продуктов"><input type="checkbox" name="match" value="partial"><span>Есть часть продуктов</span></label>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Категория</legend>
+            <label class="filter-check"><input type="checkbox" name="category" value="Завтраки"><span>Завтраки</span></label>
+            <label class="filter-check"><input type="checkbox" name="category" value="Супы"><span>Супы</span></label>
+            <label class="filter-check"><input type="checkbox" name="category" value="Основные блюда"><span>Основные блюда</span></label>
+            <label class="filter-check"><input type="checkbox" name="category" value="Десерты"><span>Десерты</span></label>
+            <div id="extra-category-options"></div>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Время приготовления</legend>
+            <div class="time-range">
+              <div class="time-range-track"></div>
+              <input id="time-min-range" type="range" min="0" max="120" step="5" value="0" aria-label="Минимальное время приготовления">
+              <input id="time-max-range" type="range" min="0" max="120" step="5" value="120" aria-label="Максимальное время приготовления">
+            </div>
+            <div class="time-inputs">
+              <label><span>От</span><input name="timeMin" type="number" min="0" max="120" value="0" aria-label="Время от, минут"><span>мин</span></label>
+              <label><span>До</span><input name="timeMax" type="number" min="0" max="120" value="120" aria-label="Время до, минут"><span>мин</span></label>
+            </div>
+            <div class="time-range-labels"><span>0 мин</span><span>120+ мин</span></div>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Сложность</legend>
+            <label class="filter-check"><input type="checkbox" name="difficulty" value="Легко"><span>Легко</span></label>
+            <label class="filter-check"><input type="checkbox" name="difficulty" value="Средне"><span>Средне</span></label>
+            <label class="filter-check"><input type="checkbox" name="difficulty" value="Сложно"><span>Сложно</span></label>
+          </fieldset>
+        </div>
+        <div class="filter-apply"><button class="button primary" type="submit">Показать результаты</button></div>
+      </form>
+    </aside>
+    <section class="catalog-results-section" aria-label="Результаты поиска">
+      <div class="catalog-search-row">
+        <form id="catalog-search" class="catalog-search" action="./recipes.html">
+          <label class="sr-only" for="catalog-query">Поиск рецептов</label>
+          <input id="catalog-query" name="q" type="search" placeholder="Найти рецепт по названию или ингредиенту">
+          <button class="sr-only" type="submit">Найти</button>
+        </form>
+        <button class="button secondary filter-trigger" type="button" aria-haspopup="dialog" aria-controls="filters-dialog">{{filterIcon}} Фильтры <span id="filter-count"></span></button>
+      </div>
+      <div id="active-filters" class="chips"></div>
+      <div id="catalog-results" class="recipe-grid catalog-grid">{{recipeCards}}</div>
+      <nav id="catalog-pages" class="pagination" aria-label="Страницы каталога" hidden></nav>
+      <div id="catalog-empty" class="empty-state" hidden>
+        {{searchIcon}}<h2>Пока ничего не найдено</h2>
+        <p>Попробуйте другой запрос или сбросьте фильтры.</p>
+        <button class="button secondary" type="button" id="reset-catalog">Сбросить фильтры</button>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="filters-dialog" class="filters-drawer" aria-label="Фильтры рецептов"></dialog>

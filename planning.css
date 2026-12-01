@@ -1,0 +1,628 @@
+.planning-page .page-heading,
+.planning-shopping .page-heading {
+  margin-bottom: 32px;
+}
+
+.planning-page .page-heading h1,
+.planning-shopping .page-heading h1 {
+  margin-bottom: 8px;
+}
+
+.planning-week-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.planning-week-navigation h2 {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.planning-week-navigation .icon-button {
+  flex-shrink: 0;
+  border: 1px solid var(--ricept-line);
+  font-size: 20px;
+}
+
+.planning-page #week-grid {
+  display: grid;
+  grid-template-columns: 105px repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.menu-row-labels,
+.planning-page #week-grid .day-card {
+  display: grid;
+  grid-template-rows: 44px repeat(3, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.menu-row-labels > span {
+  display: flex;
+  align-items: center;
+  color: var(--ricept-muted);
+  font-size: 13px;
+}
+
+.planning-page #week-grid .day-card {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.planning-page #week-grid .day-heading {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ricept-bg);
+}
+
+.planning-page #week-grid .day-heading h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.planning-page #week-grid .day-heading span {
+  color: inherit;
+  font-size: inherit;
+}
+
+.planning-page #week-grid .is-weekend .day-heading {
+  background: var(--soft-brand);
+  color: var(--ricept-brand);
+}
+
+.planning-page .long-day {
+  display: none;
+}
+
+.planning-page #week-grid .meal-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 132px;
+  padding: 12px;
+  border: 1px solid var(--ricept-line);
+  border-radius: 8px;
+  background: var(--ricept-bg);
+  gap: 8px;
+}
+
+.planning-page #week-grid .meal-label {
+  display: none;
+  margin: 0;
+  color: var(--ricept-muted);
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.planning-page #week-grid .meal-title {
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.meal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ricept-muted);
+  font-size: 12px;
+}
+
+.planning-page #week-grid .meal-remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: -3px -4px -3px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ricept-muted);
+  font-size: 16px;
+}
+
+.planning-page #week-grid .meal-remove:hover {
+  background: white;
+  color: var(--ricept-brand);
+}
+
+.meal-portions {
+  align-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ricept-muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.meal-portions:hover {
+  color: var(--ricept-brand);
+  text-decoration: underline;
+}
+
+.planning-page #week-grid .is-empty {
+  background: white;
+}
+
+.planning-page #week-grid .meal-add {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: 90px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: white;
+  color: var(--ricept-brand);
+  font-size: 12px;
+}
+
+.planning-page #week-grid .meal-add:hover {
+  background: var(--soft-brand);
+}
+
+.menu-week-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--ricept-bg);
+  font-size: 14px;
+}
+
+.menu-week-summary p {
+  margin: 0;
+}
+
+.menu-week-summary .muted {
+  font-size: 13px;
+}
+
+.menu-shopping-button {
+  width: 100%;
+}
+
+.planning-page .menu-note {
+  margin: 28px 0 0;
+  color: var(--ricept-muted);
+  font-size: 13px;
+}
+
+.menu-session-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.planning-page .mobile-menu-controls,
+.planning-page .menu-overview-toggle {
+  display: none;
+}
+
+.shopping-table-container {
+  overflow: hidden;
+  border: 1px solid var(--ricept-line);
+  border-radius: 8px;
+}
+
+.shopping-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.shopping-table th {
+  padding: 14px 20px;
+  background: var(--ricept-bg);
+  color: var(--ricept-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.shopping-table th:first-child {
+  width: 65%;
+}
+
+.shopping-table th:nth-child(2) {
+  width: 14%;
+}
+
+.shopping-table th:nth-child(3) {
+  width: 13%;
+}
+
+.shopping-table th:nth-child(4) {
+  width: 8%;
+}
+
+.planning-shopping .shopping-row {
+  display: table-row;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+
+.shopping-table td {
+  height: 72px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--ricept-line);
+  vertical-align: middle;
+}
+
+.shopping-product > span {
+  display: block;
+  font-weight: 500;
+}
+
+.shopping-product small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ricept-muted);
+  font-size: 11px;
+}
+
+.shopping-unit {
+  color: var(--ricept-muted);
+}
+
+.shopping-row.is-bought .shopping-product > span {
+  color: var(--ricept-muted);
+  text-decoration: line-through;
+}
+
+.shopping-bought {
+  position: relative;
+}
+
+.planning-shopping .shopping-row .shopping-bought label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  min-width: 20px;
+  margin: 0;
+}
+
+.shopping-bought input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.planning-shopping .shopping-row .shopping-delete {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.shopping-row:hover .shopping-delete,
+.shopping-row:focus-within .shopping-delete {
+  opacity: 1;
+}
+
+.planning-shopping .shopping-row .shopping-delete .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.shopping-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.shopping-tools p {
+  margin: 0 auto 0 0;
+}
+
+.shopping-tools .check-label,
+.shopping-tools .text-button {
+  font-size: 13px;
+}
+
+.planning-shopping .shopping-add {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--ricept-line);
+}
+
+.planning-shopping .shopping-add input[name="amount"] {
+  width: 240px;
+}
+
+.planning-shopping .shopping-add .button {
+  width: auto;
+  flex-shrink: 0;
+}
+
+#shopping-all-bought {
+  padding-block: 24px;
+}
+
+@media (700px <= width < 900px) {
+  .planning-page #week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .menu-row-labels {
+    display: none;
+  }
+  .planning-page #week-grid .day-card {
+    grid-template-rows: 44px repeat(3, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .planning-page #week-grid .meal-label {
+    display: block;
+  }
+  .planning-page #week-grid .meal-slot {
+    min-height: 160px;
+  }
+  .shopping-table th,
+  .shopping-table td {
+    padding-inline: 14px;
+  }
+  .shopping-table th:first-child {
+    width: 54%;
+  }
+  .shopping-table th:nth-child(2) {
+    width: 20%;
+  }
+  .shopping-table th:nth-child(3) {
+    width: 14%;
+  }
+  .shopping-table th:nth-child(4) {
+    width: 12%;
+  }
+}
+
+@media (width < 700px) {
+  .planning-page .page-heading,
+  .planning-shopping .page-heading {
+    margin-bottom: 16px;
+  }
+  .planning-week-navigation {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .planning-week-navigation h2 {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .planning-page .mobile-menu-controls {
+    display: block;
+    margin-bottom: 20px;
+  }
+  .planning-page .menu-day-tabs {
+    gap: 3px;
+    margin: 0 0 16px;
+  }
+  .planning-page .menu-day-tabs button {
+    display: grid;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 2px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .planning-page .menu-day-tabs [aria-pressed="true"] {
+    background: var(--ricept-brand);
+    color: white;
+  }
+  #menu-head-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #menu-head-actions .button {
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .planning-page .menu-overview-toggle {
+    display: inline-flex;
+  }
+  .planning-page #week-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .menu-row-labels {
+    display: none;
+  }
+  .planning-page #week-grid .day-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto repeat(3, auto);
+    gap: 16px;
+  }
+  .planning-page #week-grid .day-heading {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ricept-ink);
+  }
+  .planning-page #week-grid .day-heading h3 {
+    font-size: 19px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .planning-page .short-day {
+    display: none;
+  }
+  .planning-page .long-day {
+    display: inline;
+  }
+  .planning-page #week-grid .meal-slot {
+    min-height: 115px;
+    padding: 16px;
+    border: 0;
+    gap: 8px;
+  }
+  .planning-page #week-grid .meal-label {
+    display: block;
+    color: var(--ricept-brand);
+    font-size: 12px;
+  }
+  .planning-page #week-grid .meal-title {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .planning-page #week-grid .is-empty {
+    border: 1px solid var(--ricept-line);
+  }
+  .planning-page #week-grid .meal-add {
+    min-height: 48px;
+    font-size: 13px;
+  }
+  .planning-page #week-grid .is-weekend .day-heading {
+    background: transparent;
+    color: var(--ricept-ink);
+  }
+  .menu-week-summary {
+    padding: 18px;
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .menu-week-summary .muted,
+  .planning-page .menu-note {
+    font-size: 12px;
+  }
+  .shopping-table-container {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .shopping-table {
+    display: block;
+  }
+  .shopping-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .shopping-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+  .planning-shopping .shopping-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(40px, auto) 44px;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--ricept-line);
+    border-radius: 8px;
+  }
+  .shopping-table td {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  .shopping-product {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    font-size: 15px;
+  }
+  .shopping-product small {
+    font-size: 12px;
+  }
+  .shopping-quantity {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .shopping-unit {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .shopping-quantity::before,
+  .shopping-unit::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ricept-muted);
+    font-size: 11px;
+  }
+  .shopping-bought {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .planning-shopping .shopping-row .shopping-bought label {
+    width: 44px;
+    min-height: 40px;
+  }
+  .planning-shopping .shopping-row .shopping-delete {
+    position: static;
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    opacity: 1;
+    transform: none;
+  }
+  .shopping-tools {
+    gap: 16px;
+  }
+  .shopping-tools p {
+    flex-basis: 100%;
+  }
+  .planning-shopping .shopping-add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .planning-shopping .shopping-add input[name="name"] {
+    grid-column: 1 / -1;
+  }
+  .planning-shopping .shopping-add input[name="amount"] {
+    width: 100%;
+  }
+}

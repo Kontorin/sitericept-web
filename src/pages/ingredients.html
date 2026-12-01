@@ -1,0 +1,35 @@
+<main class="page-content page-main">
+  <div class="page-heading">
+    <div>
+      <h1>Подбор по ингредиентам</h1>
+      <p class="muted">Выберите продукты из холодильника.</p>
+    </div>
+  </div>
+  <div class="ingredient-picker panel">
+    <label>Найти продукт<input id="ingredient-search" type="search" placeholder="Например, томаты">
+    </label>
+    <div id="ingredient-options" class="ingredient-options">
+    </div>
+    <fieldset class="inline-options">
+      <legend>Как подбирать рецепты</legend>
+      <label>
+        <input type="radio" name="match-mode" value="any" checked> Есть хотя бы один выбранный продукт</label>
+      <label>
+        <input type="radio" name="match-mode" value="all"> Есть все выбранные продукты</label>
+    </fieldset>
+    <div class="toolbar">
+      <button class="button secondary" type="button" id="reset-ingredients">Сбросить</button>
+      <span id="ingredient-count" class="muted" role="status">
+      </span>
+    </div>
+  </div>
+  <section class="home-section">
+    <h2>Что можно приготовить</h2>
+    <div id="ingredient-results" class="recipe-grid">
+    </div>
+    <div id="ingredients-empty" class="empty-state" hidden>
+      <h2>Подходящих рецептов пока нет</h2>
+      <p>Уберите часть продуктов или измените режим подбора.</p>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,130 @@
+<main class="page-content page-main form-page">
+  <div class="page-heading">
+    <div>
+      <h1 id="editor-title">Добавление рецепта</h1>
+      <p class="muted">Заполните основные данные, ингредиенты и понятные шаги приготовления</p>
+    </div>
+    <div class="editor-draft-actions">
+      <button class="text-button" type="button" id="save-draft">Подготовить черновик</button>
+      <button class="text-button" type="button" id="restore-draft" hidden>Вернуть черновик</button>
+    </div>
+  </div>
+  <p id="draft-note" class="field-hint">Черновик доступен, пока открыта эта форма.</p>
+  <ol class="editor-progress" aria-label="Шаги заполнения">
+    <li class="is-active">Основное</li>
+    <li>Ингредиенты</li>
+    <li>Приготовление</li>
+  </ol>
+  <form id="recipe-editor" method="post" enctype="multipart/form-data" novalidate>
+    <div class="editor-layout">
+      <div class="editor-main">
+        <section class="editor-section editor-basic" data-editor-step="0">
+          <h2>Основная информация</h2>
+          <label><span>Название <span class="required">*</span></span>
+            <input name="title" required maxlength="100" placeholder="Например, тыквенный крем-суп">
+          </label>
+          <div class="editor-basic-fields">
+            <label><span>Категория <span class="required">*</span></span>
+              <select name="category" required>{{categoryOptionsRequired}}</select>
+            </label>
+            <label><span>Время <span class="required">*</span></span>
+              <span class="editor-unit-field"><input name="minutes" type="number" min="1" max="1440" required placeholder="40" aria-label="Время приготовления, минут"><span>мин</span></span>
+            </label>
+            <label><span>Сложность <span class="required">*</span></span>
+              <select name="difficulty"><option>Легко</option><option>Средне</option><option>Сложно</option></select>
+            </label>
+          </div>
+          <label><span>Количество порций <span class="required">*</span></span>
+            <input name="servings" type="number" min="1" max="50" value="2" required>
+            <span class="field-hint">Укажите, на сколько порций рассчитаны ингредиенты рецепта</span>
+          </label>
+        </section>
+        <div class="editor-composition">
+          <section class="editor-section" data-editor-step="1">
+            <h2>Ингредиенты</h2>
+            <div id="editor-ingredients"></div>
+            <button class="button editor-add-button" type="button" id="add-ingredient">{{plusIcon}} Добавить ингредиент</button>
+          </section>
+          <section class="editor-section" data-editor-step="2">
+            <h2>Шаги приготовления</h2>
+            <div id="editor-steps"></div>
+            <button class="button editor-add-button" type="button" id="add-step">{{plusIcon}} Добавить шаг</button>
+          </section>
+        </div>
+      </div>
+      <aside class="editor-sidebar" aria-label="Фото и дополнительные сведения">
+        <section class="editor-photo-panel">
+          <h2>Фото</h2>
+          <div class="editor-photo-frame">
+            <div id="photo-placeholder" class="editor-photo-placeholder">
+              <img src="./assets/4378-30449.svg" width="32" height="32" alt="">
+              <span>Загрузите JPG, PNG или WebP</span>
+            </div>
+            <img id="photo-preview" class="photo-preview" alt="Предпросмотр фотографии блюда" hidden>
+          </div>
+          <div class="editor-photo-actions">
+            <label class="button secondary editor-file-button"><input id="recipe-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span id="photo-file-label">Выбрать файл</span></label>
+            <button type="button" class="text-button" id="remove-photo" hidden>Удалить фото</button>
+          </div>
+          <p class="field-hint">До 5 МБ</p>
+        </section>
+        <section class="editor-details">
+          <label>Источник<input name="source" maxlength="200" placeholder="Например, семейная тетрадь"></label>
+          <fieldset class="editor-rating">
+            <legend>Оценка</legend>
+            <div class="editor-rating-options" role="group" aria-label="Оценка рецепта">
+              <label class="rating-star"><input class="sr-only" type="radio" name="rating" value="1" aria-label="1 из 5"><span aria-hidden="true">★</span></label>
+              <label class="rating-star"><input class="sr-only" type="radio" name="rating" value="2" aria-label="2 из 5"><span aria-hidden="true">★</span></label>
+              <label class="rating-star"><input class="sr-only" type="radio" name="rating" value="3" aria-label="3 из 5"><span aria-hidden="true">★</span></label>
+              <label class="rating-star"><input class="sr-only" type="radio" name="rating" value="4" aria-label="4 из 5"><span aria-hidden="true">★</span></label>
+              <label class="rating-star"><input class="sr-only" type="radio" name="rating" value="5" aria-label="5 из 5"><span aria-hidden="true">★</span></label>
+            </div>
+          </fieldset>
+          <div class="editor-nutrition">
+            <h3>КБЖУ на 100 г</h3>
+            <p id="editor-nutrition-summary">Значения не указаны</p>
+            <p class="field-hint">Укажите известные значения для готового блюда.</p>
+            <button class="button secondary" type="button" id="edit-nutrition">Изменить КБЖУ</button>
+            <input type="hidden" name="calories">
+            <input type="hidden" name="protein">
+            <input type="hidden" name="fat">
+            <input type="hidden" name="carbs">
+          </div>
+        </section>
+      </aside>
+    </div>
+    <p id="editor-error" class="form-error" role="alert"></p>
+    <div class="editor-actions">
+      <button class="button secondary" type="button" id="cancel-recipe">Отмена</button>
+      <button class="button secondary" type="button" id="editor-back">Назад</button>
+      <button class="button primary" type="button" id="editor-next">Далее</button>
+      <button class="button primary" type="submit" id="publish-recipe">Сохранить рецепт</button>
+    </div>
+  </form>
+</main>
+<dialog id="nutrition-dialog" class="compact-dialog" aria-labelledby="nutrition-dialog-title">
+  <div class="dialog-heading">
+    <h2 id="nutrition-dialog-title">КБЖУ на 100 г</h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">{{closeIcon}}</button>
+  </div>
+  <form id="nutrition-editor" novalidate>
+    <p class="muted">Введите значения на 100 г готового блюда.</p>
+    <div class="nutrition-inputs">
+      <label>Калории, ккал<input data-nutrition-field="calories" type="number" min="0" max="10000" step="1"></label>
+      <label>Белки, г<input data-nutrition-field="protein" type="number" min="0" max="100" step="0.1"></label>
+      <label>Жиры, г<input data-nutrition-field="fat" type="number" min="0" max="100" step="0.1"></label>
+      <label>Углеводы, г<input data-nutrition-field="carbs" type="number" min="0" max="100" step="0.1"></label>
+    </div>
+    <p id="nutrition-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions"><button class="button secondary" type="button" id="clear-nutrition">Очистить</button><button class="button primary" type="submit">Применить</button></div>
+  </form>
+</dialog>
+<dialog id="recipe-preview" aria-labelledby="recipe-preview-title">
+  <div class="dialog-heading">
+    <h2 id="recipe-preview-title">Рецепт подготовлен</h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">{{closeIcon}}</button>
+  </div>
+  <p class="field-hint">Предпросмотр заполненной карточки. Данные доступны, пока открыта форма.</p>
+  <article id="preview-recipe-content"></article>
+  <div class="dialog-actions"><button class="button secondary" type="button" data-close-dialog>Вернуться к форме</button></div>
+</dialog>

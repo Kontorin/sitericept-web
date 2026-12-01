@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="./index.html">
+      <img src="./assets/4378-29495.svg" width="32" height="32" alt="">
+      <span>Кулинарная книга</span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">{{navigation}}</nav>
+    <div class="site-actions">
+      <button class="mobile-search-toggle icon-button" type="button" data-open-search aria-label="Поиск рецептов">{{searchIcon}}</button>
+      <form class="header-search" role="search" action="./recipes.html">
+        {{searchIcon}}<input type="search" name="q" aria-label="Поиск рецептов" placeholder="Поиск рецептов">
+      </form>
+      <a class="profile-link" href="./profile.html" aria-label="Профиль">АК</a>
+      <a class="button primary add-recipe" href="./add-recipe.html">{{plusIcon}}<span>Добавить рецепт</span>
+      </a>
+    </div>
+  </div>
+</header>
+<dialog id="search-dialog" class="compact-dialog">
+  <div class="dialog-heading">
+    <h2>Поиск рецептов</h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">{{closeIcon}}</button>
+  </div>
+  <form action="./recipes.html" class="search-dialog-form">
+    <label class="sr-only" for="mobile-query">Название рецепта</label>
+    <input id="mobile-query" name="q" type="search" placeholder="Что приготовим?" autofocus>
+    <button class="button primary" type="submit">Найти</button>
+  </form>
+</dialog>
